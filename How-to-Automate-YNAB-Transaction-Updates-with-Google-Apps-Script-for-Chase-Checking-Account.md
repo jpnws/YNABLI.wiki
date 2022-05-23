@@ -1,5 +1,4 @@
-# How to Automate YNAB Transaction Updates with Google Apps Script for Chase Checking Account
-Automate YNAB transaction updates for Chase checking account purchases, payments, deposits, withdrawals, or transfers.
+### Automate YNAB transaction updates for Chase checking account purchases, payments, deposits, withdrawals, or transfers.
 
 # Introduction
 
