@@ -4,8 +4,6 @@
 
 [YNAB (You Need a Budget)](https://www.youneedabudget.com/) is a personal budgeting app. It already has a feature that can automatically pull and sync transactions from a connected bank. However, sometimes the transactions do not get synced until hours or even days later. Using the implementation described in this article, we can update the transactions within minutes upon a purchase, payment, deposit, withdrawal or outgoing/incoming transfers for a Chase checking account.
 
-> This method is geared towards developers or tech-savvy YNAB users, but anyone's welcome to try this out and let me know if you have any questions.
-
 # Pre-requisites
 
 * You must have a Gmail account and it must be the email address where the Chase alert emails are delivered.
@@ -121,5 +119,3 @@
 From now on the script will run at a set time interval. At every execution, it will go through your *unread* emails that are labeled *Chase*, parse them, add the transactions to YNAB, and then set the emails to *read*.
 
 > If you want to set up another checking account, you need to go through the above **Enable Chase Alerts** and **Set up Google Apps Script** steps for it with a new project, with a different script name, and with a different last 4 digits of checking account.
-
-Feel free to reach out to me if you have any questions.
