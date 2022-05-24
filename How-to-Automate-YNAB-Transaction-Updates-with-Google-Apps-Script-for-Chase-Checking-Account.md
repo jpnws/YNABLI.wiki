@@ -1,4 +1,4 @@
-### Automate YNAB transaction updates for Chase checking account purchases, payments, deposits, withdrawals, or transfers.
+**Automate YNAB transaction updates for Chase checking account purchases, payments, deposits, withdrawals, or transfers.**
 
 # Introduction
 
