@@ -39,7 +39,7 @@
 # Get the Bank Account Number
 
 <details closed>
-<summary>Chase Checking Account</summary>
+<summary><strong>Chase Checking Account</strong></summary>
 <ol>
 <li>
 Log in to Chase website and copy the last 4 digits of your bank account number.
