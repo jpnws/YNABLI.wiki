@@ -32,7 +32,7 @@
 
 1. Go back to your main YNAB budget page and select your Chase account.
 2. Once you're on the Chase transactions page, examine the URL.
-    * **Example:** *app.youneedabudget**(dot)**com/abc1def2-1234-1234-7abc-bud3get61ab34/**accounts**/abc1d23e-1a23-12ab-a1b2-acc3ount678c*
+    * **Example:** *app.youneedabudget **(dot)** com/abc1def2-1234-1234-7abc-bud3get61ab34/**accounts**/abc1d23e-1a23-12ab-a1b2-acc3ount678c*
     * **Budget ID** = abc1def2-1234-1234-7abc-bud3get61ab34
     * **Account ID** = abc1d23e-1a23-12ab-a1b2-acc3ount678c
 3. Copy and store the budget and account IDs somewhere safe.
@@ -52,7 +52,7 @@
 5. Select the **Email** checkbox for the following alerts.
     * An online deposit has been submitted to this account
     * An ATM deposit has posted to this account
-6. Set the dollar amount to 0.00 and select **Email **checkbox for the following alerts.
+6. Set the dollar amount to 0.00 and select **Email** checkbox for the following alerts.
     * A direct deposit greater than $\__\__\__\___ (USD) has posted to this account
     * An incoming wire transfer exceeds $\__\__\__\___ (USD)
     * A bill payment exceeds $\__\__\__\___ (USD)
@@ -61,7 +61,7 @@
     * An ATM withdrawal exceeds $\__\__\__\___ (USD)
     * An external transfer exceeds $\__\__\__\___ (USD)
 
-> Note: I have never used Chase's bill payment feature to pay any bills, so I do not have any bill payment alert emails from them. It would be great if someone could tell me a few unique keywords from the bill payment email's **subject** and some **keywords near the dollar amount** and the **payee ** within the email body - careful not to disclose any of your sensitive info. Or, you can always check out the [GitHub repo](https://github.com/jiparkdev/YNABLI) and do a pull request after making the changes on your own.
+> Note: I have never used Chase's bill payment feature to pay any bills, so I do not have any bill payment alert emails from them. It would be great if someone could tell me a few unique keywords from the bill payment email's **subject** and some **keywords near the dollar amount** and the **payee** within the email body - careful not to disclose any of your sensitive info. Or, you can always check out the [GitHub repo](https://github.com/jiparkdev/YNABLI) and do a pull request after making the changes on your own.
 
 # Set up Google Apps Script
 
