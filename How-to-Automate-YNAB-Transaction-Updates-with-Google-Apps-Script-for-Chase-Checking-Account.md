@@ -15,12 +15,12 @@
 2. Go to **Filters and Blocked Addresses** and **Create a new filter**.
 3. Set the **From** field to **Chase** and click **Continue**.
 4. Check the following boxes.
-	* Skip the Inbox (Archive it)*.
-	* Apply the label*. Create a new label called **Chase**.
-	* Never send it to Spam*. (optional)
-	* Never mark it as important*. (optional)
-	* Categorize as: Primary*. (optional)
-	* Also apply filter to matching messages*. (optional)
+	* Skip the Inbox (Archive it).
+	* Apply the label. Create a new label called **Chase**.
+	* Never send it to Spam. (optional)
+	* Never mark it as important. (optional)
+	* Categorize as: Primary. (optional)
+	* Also apply filter to matching messages. (optional)
 
 # Generate a YNAB Personal Access Token
 
