@@ -1,8 +1,9 @@
-**Automate YNAB transaction updates for bank account purchases, payments, deposits, withdrawals, transfers, statement credits, and refund credits.**
+
+**Automate YNAB transaction updates for Chase bank account purchases, payments, deposits, withdrawals, and transfers.**
 
 # Introduction
 
-[YNAB (You Need a Budget)](https://www.youneedabudget.com/) is a personal budgeting app. It already has a feature that can automatically pull and sync transactions from a connected bank. However, sometimes the transactions do not get synced until hours or even days later. Using the implementation described in this article, we can update the transactions within minutes upon a purchase, payment, deposit, withdrawal or outgoing/incoming transfers, statement credits, and refund credits for bank accounts.
+[YNAB (You Need a Budget)](https://www.youneedabudget.com/) is a personal budgeting app. It already has a feature that can automatically pull and sync transactions from a connected bank. However, sometimes the transactions do not get synced until hours or even days later. Using the implementation described in this article, we can update the transactions within minutes upon a purchase, payment, deposit, withdrawal or outgoing/incoming transfers Chase bank.
 
 # Pre-requisites
 
@@ -14,12 +15,12 @@
 2. Go to **Filters and Blocked Addresses** and **Create a new filter**.
 3. Set the **From** field to **Chase** and click **Continue**.
 4. Check the following boxes.
-    * *Skip the Inbox (Archive it)*.
-    * *Apply the label*. Create a new label called **Chase**.
-    * *Never send it to Spam*. (optional)
-    * *Never mark it as important*. (optional)
-    * *Categorize as: Primary*. (optional)
-    * *Also apply filter to matching messages*. (optional)
+	* Skip the Inbox (Archive it)*.
+	* Apply the label*. Create a new label called **Chase**.
+	* Never send it to Spam*. (optional)
+	* Never mark it as important*. (optional)
+	* Categorize as: Primary*. (optional)
+	* Also apply filter to matching messages*. (optional)
 
 # Generate a YNAB Personal Access Token
 
@@ -31,62 +32,36 @@
 
 1. Go back to your main YNAB budget page and select your Chase account.
 2. Once you're on the Chase transactions page, examine the URL.
-    * **Example:** *app.youneedabudget **(dot)** com/abc1def2-1234-1234-7abc-bud3get61ab34/**accounts**/abc1d23e-1a23-12ab-a1b2-acc3ount678c*
-    * **Budget ID** = abc1def2-1234-1234-7abc-bud3get61ab34
-    * **Account ID** = abc1d23e-1a23-12ab-a1b2-acc3ount678c
+	* **Example:** *app.youneedabudget **(dot)** com/abc1def2-1234-1234-7abc-bud3get61ab34/**accounts**/abc1d23e-1a23-12ab-a1b2-acc3ount678c*
+	* **Budget ID** = abc1def2-1234-1234-7abc-bud3get61ab34
+	* **Account ID** = abc1d23e-1a23-12ab-a1b2-acc3ount678c
 3. Copy and store the budget and account IDs somewhere safe.
 
-# Get the Bank Account Number
+# Get the Chase Checking Account Number
 
-<details closed>
-<summary><strong>Chase Checking Account</strong></summary>
-<ol>
-<li>
-Log in to Chase website and copy the last 4 digits of your bank account number.
-<ul>
-<li>
-The number needs to be for the checking account that is connected with YNAB for which you're automating the transaction updates.
-</li>
-</ul>
-</li>
-<li>Store the last 4 digits somewhere safe.</li>
-</ol>
-</details>
+1. Log in to Chase website and copy the last 4 digits of your bank account number.
+2. The number needs to be for the checking account that is connected with YNAB for which you're automating the transaction updates.
+3. Store the last 4 digits somewhere safe.
 
-# Enable Bank Alerts
+# Enable Chase Checking Bank Alerts
 
-<details closed>
-    <summary><strong>Chase Checking Account</strong></summary>
-<ol>
-   <li>Log in to Chase and go to **Profile & Settings**.</li>
-   <li>Select **Alerts** from the sidebar and click **Choose alerts**.</li>
-   <li>On **Show alerts for** dropdown menu, select your checking account.</li>
-   <li>Scroll down and expand each of the sections and go through the following steps.</li>
-   <li>
-     Select the **Email** checkbox for the following alerts.
-     <ul>
-         <li>An online deposit has been submitted to this account</li>
-         <li>An ATM deposit has posted to this account</li>
-     </ul>
-   </li>
-<li>
-Set the dollar amount to 0.00 and select **Email** checkbox for the following alerts.
-<ul>
-<li>A direct deposit greater than $\__\__\__\___ (USD) has posted to this account</li>
-<li>An incoming wire transfer exceeds $\__\__\__\___ (USD)</li>
-<li>A bill payment exceeds $\__\__\__\___ (USD)</li>
-<li>An outgoing wire transfer exceeds $\__\__\__\___ (USD)</li>
-<li>A debit card transaction exceeds $\__\__\__\___ (USD)</li>
-<li>An ATM withdrawal exceeds $\__\__\__\___ (USD)</li>
-<li>An external transfer exceeds $\__\__\__\___ (USD)</li>
-</ul>
-</li>
-</ol>
+1. Log in to Chase and go to **Profile & Settings**.
+2. Select **Alerts** from the sidebar and click **Choose alerts**.
+3. On **Show alerts for** dropdown menu, select your checking account.
+4. Scroll down and expand each of the sections and go through the following steps.
+5. Select the **Email** checkbox for the following alerts.
+	* An online deposit has been submitted to this account
+	* An ATM deposit has posted to this account
+6. Set the dollar amount to 0.00 and select **Email** checkbox for the following alerts.
+	* A direct deposit greater than $\__\__\__\___ (USD) has posted to this account
+	* An incoming wire transfer exceeds $\__\__\__\___ (USD)
+	* A bill payment exceeds $\__\__\__\___ (USD)
+	* An outgoing wire transfer exceeds $\__\__\__\___ (USD)
+	* A debit card transaction exceeds $\__\__\__\___ (USD)
+	* An ATM withdrawal exceeds $\__\__\__\___ (USD)
+	* An external transfer exceeds $\__\__\__\___ (USD)
 
 > Note: I have never used Chase's bill payment feature to pay any bills, so I do not have any bill payment alert emails from them. It would be great if someone could tell me a few unique keywords from the bill payment email's **subject** and some **keywords near the dollar amount** and the **payee** within the email body - careful not to disclose any of your sensitive info. Or, you can always check out the [GitHub repo](https://github.com/jiparkdev/YNABLI) and do a pull request after making the changes on your own.
-
-
-</details>
 
 # Set up Google Apps Script
 
@@ -95,11 +70,11 @@ Set the dollar amount to 0.00 and select **Email** checkbox for the following al
 1. Go to **My Projects** page: https://script.google.com/home/my.
 2. Click the **New Project** button.
 3. Rename the title of your project to whatever you like.
-    * For example: YNABLI-Chase-Checking
+	* For example: YNABLI-Chase-Checking
 4. Remove all the automatically generated default code from the project.
 5. Go here: https://github.com/jiparkdev/YNABLI/blob/main/YNABLI-Chase-Checking.gs
-    * Copy the entire code and paste it into your project.
-    * The script should save automatically, but you can also ctrl+s to save it manually.
+	* Copy the entire code and paste it into your project.
+	* The script should save automatically, but you can also ctrl+s to save it manually.
 
 ## Set the Script Timezone
 
@@ -124,7 +99,7 @@ Set the dollar amount to 0.00 and select **Email** checkbox for the following al
 
 > I've set the script to execute every 5 minutes, but you can always configure the execution schedule to your liking. But, always be sure to run the **main** function.
 
-1. Go to  **Triggers** page for your script.
+1. Go to **Triggers** page for your script.
 2. Click **Add Trigger**.
 3. **Choose which function to run:** main
 4. **Choose which deployment should run:** Head
@@ -137,6 +112,7 @@ Set the dollar amount to 0.00 and select **Email** checkbox for the following al
 11. You'll probably see the message ***Google hasn't verified this app***.
 12. Click the _**Advanced**_ link and click _**[your project name] (unsafe)**_ link.
 13. You'll be taken to a page that says *[your project name]* wants to access your Google Account. Click the **Allow** button.
+
 > You might get a **Security alert** email from Google after this. Open the email, click ***Check activity*** and click ***Yes, it was me***.
 
 # Conclusion
